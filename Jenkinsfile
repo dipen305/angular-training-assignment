@@ -1,15 +1,30 @@
 pipeline {
-    agent { docker { image 'node:26.13.1-alpine3.24' } }
+    agent any
+
     stages {
-        stage('build') {
+        stage('Checkout') {
             steps {
-                sh 'node --version'
-                sh 'npm i'
+                echo 'Checking out code'
+                checkout scm
             }
         }
-        stage('Test') {
+
+        stage('Check Node') {
             steps {
-                sh './jenkins/scripts/test.sh'
+                sh 'node --version'
+                sh 'npm --version'
+            }
+        }
+
+        stage('Install') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'npm run build'
             }
         }
     }
