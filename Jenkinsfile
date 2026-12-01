@@ -1,9 +1,10 @@
 pipeline {
-    agent any
+    agent { docker { image 'node:26.13.1-alpine3.24' } }
     stages {
-        stage('Build') { 
+        stage('build') {
             steps {
-                sh 'npm install' 
+                sh 'node --version'
+                sh 'npm i'
             }
         }
     }
